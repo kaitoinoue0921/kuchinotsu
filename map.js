@@ -27,7 +27,7 @@ function show(move){
   if(s){
     const nx=S[(i+1)%S.length];
     $('detail').innerHTML=`<button id="back">一覧に戻る</button><h1 tabindex="-1" style="margin-top:20px">${s.n}</h1><p class="lead">${s.k}</p>`
-     +(s.photo?`<img src="photos/${s.photo}" alt="${s.n}">`:'')
+     +(s.photo?`<figure class="ph"><img src="photos/${s.photo}" alt="${s.alt}"><figcaption>${s.cap}</figcaption></figure>`:'')
      +s.t.map(t=>`<p>${t}</p>`).join('')
      +(s.d.length?`<dl>${s.d.map(d=>`<dt>${d[0]}</dt><dd>${d[1]}</dd>`).join('')}</dl>`:'')
      +`<p><a href="https://www.google.com/maps/dir/?api=1&destination=${s.p}&travelmode=walking">ここへの道順を開く</a></p><p class="note">出典 ${s.src.map(x=>`<a href="${x[2]}">${x[1]}</a>`).join('、')}</p><button id="next">次へ ${nx.n}</button>`;

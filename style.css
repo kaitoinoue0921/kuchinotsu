@@ -69,3 +69,9 @@ main:has(.toc){max-width:1040px;padding-left:280px}
 table{font-size:16px}
 .note,figcaption{font-size:14px}
 }
+/* 写真 */
+.ph img{width:100%;height:auto;display:block;border-radius:4px}
+.ph figcaption{margin-top:6px}
+.detail .ph{margin:16px 0}
+.pair{display:grid;gap:0 20px}
+@media(min-width:700px){.pair{grid-template-columns:1fr 1fr}}
