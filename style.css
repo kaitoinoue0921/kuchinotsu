@@ -75,3 +75,12 @@ table{font-size:16px}
 .detail .ph{margin:16px 0}
 .pair{display:grid;gap:0 20px}
 @media(min-width:700px){.pair{grid-template-columns:1fr 1fr}}
+/* 暮らしと家 */
+.vs th{white-space:nowrap}
+.vs tbody th{color:var(--sea);font-weight:600}
+.way td:first-child{white-space:nowrap}
+.out{border-left:3px solid var(--line);padding-left:14px}
+.out span{display:block;color:var(--sub);font-size:14px}
+.opt svg{max-width:620px}
+details{border-block:1px solid var(--line);padding:10px 0;margin:20px 0}
+summary{cursor:pointer;color:var(--sea);padding:6px 0}
