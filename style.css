@@ -1,0 +1,71 @@
+:root{--bg:#fff;--ink:#22282b;--sub:#5c676c;--line:#d9dfe1;--sea:#1f5f73;--seabg:#eef4f5;--red:#a8452f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.9 "Hiragino Sans","Noto Sans JP",system-ui,sans-serif;overflow-wrap:anywhere}
+h1,h2,h3,.logo{font-family:"Hiragino Mincho ProN","Noto Serif JP",serif;font-weight:600;line-height:1.5;text-wrap:balance}
+a{color:var(--sea);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+header{border-bottom:1px solid var(--line);padding:12px 20px;display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline}
+.logo{font-size:19px;color:var(--ink);text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:0 18px;font-size:14px}
+nav a{color:var(--sub);text-decoration:none;padding:6px 0}
+nav a[aria-current]{color:var(--ink);border-bottom:2px solid var(--sea)}
+main{max-width:720px;margin:0 auto;padding:28px 20px 64px}
+h1{font-size:clamp(25px,5.4vw,34px);margin:0 0 14px}
+h2{font-size:22px;margin:52px 0 12px}
+h3{font-size:18px;margin:30px 0 6px}
+.lead{color:var(--sub)}
+.note,figcaption,footer{font-size:13px;color:var(--sub);line-height:1.8}
+footer{border-top:1px solid var(--line);padding:20px;text-align:center}
+figure{margin:28px 0}
+figure svg{width:100%;height:auto;display:block}
+sup a{text-decoration:none;font-size:11px;padding:0 1px}
+.toc{border-block:1px solid var(--line);padding:12px 0;margin:24px 0;font-size:15px}
+.toc a{display:block;padding:4px 0;text-decoration:none}
+/* 地図 */
+.app{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(340px,1fr);height:calc(100dvh - 58px);min-height:520px}
+#map{height:100%;background:var(--seabg);z-index:0}
+.side{overflow:auto;padding:24px 24px 48px;border-left:1px solid var(--line)}
+.side h1{font-size:25px}
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+button{font:inherit;font-size:14px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:4px;padding:8px 12px;min-height:44px;cursor:pointer}
+button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}
+.list{list-style:none;margin:0;padding:0}
+.list li{border-top:1px solid var(--line)}
+.list button{display:grid;grid-template-columns:30px 1fr;width:100%;text-align:left;border:0;border-radius:0;padding:12px 0;line-height:1.6}
+.list b{font-weight:600;font-size:16px}
+.list small{display:block;color:var(--sub);font-size:13px}
+.n{color:var(--sea);font-variant-numeric:tabular-nums;font-weight:600}
+.detail img{width:100%;height:auto;border-radius:4px}
+.detail dl{display:grid;grid-template-columns:5.5em 1fr;gap:4px 12px;font-size:14px;border-block:1px solid var(--line);padding:12px 0;margin:16px 0}
+.detail dt{color:var(--sub)}.detail dd{margin:0}
+.pin{background:var(--sea);color:#fff;border:2px solid #fff;border-radius:50%;box-shadow:0 1px 4px #0006;font:600 13px/26px system-ui;text-align:center}
+.pin.on{background:var(--red)}
+/* 予想 */
+.guess{border-top:1px solid var(--line);padding:18px 0 6px}
+.guess h3{margin-top:0}
+.guess p{margin:8px 0}
+.guess .k{color:var(--sub);font-size:14px;display:block}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.6}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+td.r,th.r,th{white-space:nowrap}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:820px){
+.app{display:block;height:auto}
+#map{height:44dvh;min-height:280px}
+.side{border-left:0;padding:22px 20px 48px;overflow:visible}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.scroll{overflow-x:auto}
+blockquote{margin:16px 0;padding:14px 18px;background:var(--seabg);border-radius:4px;font-family:"Hiragino Mincho ProN","Noto Serif JP",serif}
+/* PCでは目次を左に固定する */
+nav.toc{display:block}
+nav.toc a{color:var(--sea)}
+@media(min-width:1000px){
+main{max-width:760px;font-size:17px}
+main:has(.toc){max-width:1040px;padding-left:280px}
+.toc{float:left;position:sticky;top:28px;width:210px;margin:0 0 0 -260px;padding:4px 0;border:0;line-height:1.6}
+.toc a{padding:7px 0}
+table{font-size:16px}
+.note,figcaption{font-size:14px}
+}
