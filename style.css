@@ -210,3 +210,30 @@ nav[aria-label="ページ"]{width:100%;flex-wrap:nowrap;justify-content:space-be
 .kpi .bar{grid-column:1/-1;grid-row:3;margin-top:6px}
 }
 @media(max-width:350px){nav[aria-label="ページ"]{font-size:12px}.three strong{font-size:26px}}
+/* 施策の点検 */
+.body>.ms,.body>.log{max-width:760px}
+.ov td:first-child{min-width:11em}
+.ms{border-top:2px solid var(--sea);margin-top:44px;padding-top:14px}
+.ms h3{margin:0 0 10px;font-size:21px}
+.ms h3,.body h2{scroll-margin-top:16px}
+.ms dl{display:grid;grid-template-columns:3.5em 1fr;gap:6px 14px;margin:0 0 18px;line-height:1.75}
+.ms dt{font-weight:600;color:var(--sea)}
+.ms dd{margin:0}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:16px 28px}
+.pc>div{border-top:1px solid var(--sea);padding-top:10px}
+.pc>.q{border-color:var(--red)}
+.pc h4{margin:0 0 6px;font-size:15px;color:var(--sea)}
+.pc .q h4{color:var(--red)}
+.pc ul{margin:0;padding-left:1.2em;font-size:16px;line-height:1.75}
+.pc li+li{margin-top:6px}
+.lack{font-size:15px;color:var(--sub);margin:14px 0 0}
+.log{list-style:none;margin:0;padding:0}
+.log li{display:grid;grid-template-columns:7em 1fr;border-top:1px solid var(--line);padding:8px 0}
+.log b{color:var(--sea);font-weight:600}
+/* トップの数字の図 */
+.num{aspect-ratio:3/2;background:var(--seabg);border-radius:4px;padding:14px 20px;display:flex;flex-direction:column;justify-content:center;font-size:14px;line-height:1.4;color:var(--sub)}
+.num strong{font-size:32px;line-height:1.3;color:var(--sea);font-variant-numeric:tabular-nums}
+.num strong small{font-size:.5em;margin-left:2px}
+.num i{display:block;height:10px;margin:4px 0 8px;background:linear-gradient(var(--sea),var(--sea)) 0/var(--w) 100% no-repeat,#fff}
+@media(min-width:1001px){.topics{grid-template-columns:repeat(3,1fr);gap:48px 40px}}
+@media(max-width:700px){.pc{grid-template-columns:1fr}}
