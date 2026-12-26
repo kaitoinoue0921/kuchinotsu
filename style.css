@@ -41,11 +41,6 @@ button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#f
 .detail dt{color:var(--sub)}.detail dd{margin:0}
 .pin{background:var(--sea);color:#fff;border:2px solid #fff;border-radius:50%;box-shadow:0 1px 4px #0006;font:600 13px/26px system-ui;text-align:center}
 .pin.on{background:var(--red)}
-/* 予想 */
-.guess{border-top:1px solid var(--line);padding:18px 0 6px}
-.guess h3{margin-top:0}
-.guess p{margin:8px 0}
-.guess .k{color:var(--sub);font-size:14px;display:block}
 table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.6}
 th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
 td.r,th.r,th{white-space:nowrap}
@@ -78,9 +73,11 @@ table{font-size:16px}
 /* 暮らしと家 */
 .vs th{white-space:nowrap}
 .vs tbody th{color:var(--sea);font-weight:600}
-.way td:first-child{white-space:nowrap}
-.out{border-left:3px solid var(--line);padding-left:14px}
-.out span{display:block;color:var(--sub);font-size:14px}
 .opt svg{max-width:620px}
 details{border-block:1px solid var(--line);padding:10px 0;margin:20px 0}
 summary{cursor:pointer;color:var(--sea);padding:6px 0}
+/* いまの口之津 */
+.now{font-size:15px;margin:16px 0}
+.now th{width:7.5em;font-weight:600;color:var(--sea)}
+.now small{display:block;font-weight:400;font-size:12px;color:var(--sub)}
+.side h2{font-size:19px;margin:32px 0 8px}
