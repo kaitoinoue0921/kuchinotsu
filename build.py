@@ -80,6 +80,12 @@ SRC=[
 ("南島原イルカウォッチング","https://iruka-watching.com/"),
 ("ジョルダン映画「長崎県の映画館」（2026年12月26日に閲覧）","https://movie.jorudan.co.jp/theater/nagasaki/"),
 ("南島原市「口之津小学校」（2024年5月1日の児童数と教職員数）","https://www.city.minamishimabara.lg.jp/kyouiku/kiji0034754/index.html"),
+("長崎新聞「みかん農業研修2期生3人が修了」2026年12月8日","https://www.nagasaki-np.co.jp/kijis/?kijiid=b4a3f9c6c9984e97b746146d8b698f8e"),
+("長崎新聞「有馬キリシタン遺産記念館が12月28日に閉館」2026年12月5日","https://www.nagasaki-np.co.jp/kijis/?kijiid=c6a4d601c34e4730a59c0a3373a609a8"),
+("南島原市「原城跡エリア周遊乗合タクシー」（2026年12月18日更新）","https://www.city.minamishimabara.lg.jp/kiji00312936/index.html"),
+("南島原市「長崎県の施策に関する要望・提案書」（令和8年度）","https://www.city.minamishimabara.lg.jp/kiji0039347/index.html"),
+("南島原市議会「議会だより No.82」2026年12月14日","https://www.city.minamishimabara.lg.jp/gikai/kiji00312929/index.html"),
+("長崎新聞「みかん農業研修制度が4年目」2026年2月17日","https://www.nagasaki-np.co.jp/kijis/?kijiid=cd96675dd8b1439db0e8abfd1b135314"),
 ]
 # 本文で使わなくなった資料。番号は残りを詰めて振り直す（c() には SRC の元の番号を書く）
 DROP={33,34,35,37,38,39}
