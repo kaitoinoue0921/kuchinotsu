@@ -10,7 +10,8 @@ header{border-bottom:1px solid var(--line);padding:12px 20px;display:flex;flex-w
 nav{display:flex;flex-wrap:wrap;gap:0 18px;font-size:14px}
 nav a{color:var(--sub);text-decoration:none;padding:6px 0}
 nav a[aria-current]{color:var(--ink);border-bottom:2px solid var(--sea)}
-main{max-width:720px;margin:0 auto;padding:28px 20px 64px}
+main{max-width:1160px;margin:0 auto;padding:36px 32px 64px}
+main>*:not(.head,.cols,.next){max-width:760px}
 h1{font-size:clamp(25px,5.4vw,34px);margin:0 0 14px}
 h2{font-size:22px;margin:52px 0 12px}
 h3{font-size:18px;margin:30px 0 6px}
@@ -19,7 +20,8 @@ h3{font-size:18px;margin:30px 0 6px}
 footer{border-top:1px solid var(--line);padding:20px;text-align:center}
 figure{margin:28px 0}
 figure svg{width:100%;height:auto;display:block}
-sup a{text-decoration:none;font-size:12px;padding:0 1px}
+sup{line-height:1}
+sup a{display:inline-block;min-width:24px;margin-block:-8px;text-align:center;text-decoration:none;font-size:12px;line-height:24px}
 .toc{border-block:1px solid var(--line);padding:12px 0;margin:24px 0;font-size:15px}
 .toc a{display:block;padding:4px 0;text-decoration:none}
 /* 地図 */
@@ -53,27 +55,63 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .scroll{overflow-x:auto}
 blockquote{margin:16px 0;padding:14px 18px;background:var(--seabg);border-radius:4px;font-family:"Hiragino Mincho ProN","Noto Serif JP",serif}
-/* PCでは目次を左に固定する */
+/* 見出しと最初の図は全幅、その下は目次と本文の2列 */
 nav.toc{display:block}
 nav.toc a{color:var(--sea)}
+.head .lead{margin:0 0 24px;max-width:760px}
+.head .three{padding:0;margin:28px 0}
+.head table{max-width:900px}
+.body>h2:first-child,.body>p:first-child{margin-top:0}
+.body>p,.body>details,.body>.scroll,.body>table,.body>h2,.body>h3{max-width:760px}
 @media(min-width:1000px){
-main{max-width:760px;font-size:17px}
-main:has(.toc){max-width:1040px;padding-left:280px}
-.toc{float:left;position:sticky;top:28px;width:210px;margin:0 0 0 -260px;padding:4px 0;border:0;line-height:1.6}
+main{font-size:17px}
+.cols{display:grid;grid-template-columns:210px minmax(0,800px);gap:0 64px;margin-top:44px}
+.toc{align-self:start;position:sticky;top:28px;margin:0;padding:4px 0;border:0;line-height:1.6}
 .toc a{padding:7px 0}
 table{font-size:16px}
 .note,figcaption{font-size:14px}
 }
+/* 次のページ */
+.next{display:grid;grid-template-columns:1fr auto;gap:0 24px;align-items:center;margin-top:64px;padding:18px 22px;background:var(--seabg);border-radius:4px;color:var(--ink);text-decoration:none;line-height:1.7}
+.next:hover b{text-decoration:underline;text-underline-offset:4px}
+.next span{grid-column:1/-1;font-size:14px;color:var(--sub)}
+.next b{font:600 21px/1.6 "Hiragino Mincho ProN","Noto Serif JP",serif;color:var(--sea)}
+.next small{grid-column:1;font-size:15px}
+.next::after{content:"→";grid-column:2;grid-row:1/4;font-size:24px;color:var(--sea)}
+.nextbox{max-width:1160px;margin:0 auto;padding:0 32px 64px}
+main>.next{max-width:760px}
+/* 石炭の運び方 */
+.relay h3{margin:0 0 8px;font:600 16px/1.6 "Hiragino Sans","Noto Sans JP",sans-serif}
+.relay div+div{margin-top:24px}
+.relay ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:120px 1fr 120px 1fr 120px;align-items:center;text-align:center;font-size:16px;line-height:1.5}
+.relay li:not(.way){border:1px solid var(--sea);background:var(--seabg);border-radius:4px;padding:12px 4px}
+.relay li.on{border:3px solid var(--red);font-weight:600}
+.relay .way{position:relative;font-size:14px;color:var(--sub);padding:0 8px 26px}
+.relay .way::before{content:"";position:absolute;left:10px;right:16px;bottom:14px;border-top:2px solid var(--sea)}
+.relay .way::after{content:"";position:absolute;right:12px;bottom:9px;border:6px solid transparent;border-left:9px solid var(--sea);border-right:0}
+.relay .long{grid-column:2/5}
+/* 目標と実績 */
+.kpi{list-style:none;margin:0;padding:0}
+.kpi li{display:grid;grid-template-columns:15em 1fr 4em;gap:0 16px;align-items:center;border-top:1px solid var(--line);padding:9px 0;line-height:1.5}
+.kpi b{font-weight:600;font-size:16px}
+.kpi .gr{grid-column:1;grid-row:2;font-size:14px;color:var(--sub)}
+.kpi .bar{grid-column:2;grid-row:1/3;height:26px;background:linear-gradient(var(--ink),var(--ink)) 50% 0/2px 100% no-repeat,var(--seabg)}
+.kpi .bar i{display:block;height:14px;margin:6px 0;background:var(--red);opacity:.9}
+.kpi .bar i.ok{background:var(--sea)}
+.kpi .bar i.over{clip-path:polygon(0 0,94% 0,92% 100%,0 100%,0 0,95.5% 0,100% 0,100% 100%,93.5% 100%,95.5% 0)}
+.kpi strong{grid-column:3;grid-row:1/3;text-align:right;font-size:20px;font-variant-numeric:tabular-nums}
+svg.n{display:none!important}
 /* 写真 */
 .ph img{width:100%;height:auto;display:block;border-radius:4px}
 .ph figcaption{margin-top:6px}
+.wide{margin:0}
+.wide img{object-fit:cover}
+.mid{max-width:520px}
 .detail .ph{margin:16px 0}
-.pair{display:grid;gap:0 20px}
-@media(min-width:700px){.pair{grid-template-columns:1fr 1fr}}
 /* 暮らしと家 */
 .vs th{white-space:nowrap}
 .vs tbody th{color:var(--sea);font-weight:600}
-.opt svg{max-width:620px}
+.opt svg{max-width:560px}
 details{border-block:1px solid var(--line);padding:10px 0;margin:20px 0}
 summary{cursor:pointer;color:var(--sea);padding:6px 0}
 /* いまの口之津 */
@@ -82,7 +120,7 @@ summary{cursor:pointer;color:var(--sea);padding:6px 0}
 .now small{display:block;font-weight:400;font-size:13px;color:var(--sub)}
 .side h2{font-size:19px;margin:32px 0 8px}
 /* トップ */
-@media(min-width:821px){body:has(.hero)>header{padding-inline:max(32px,calc(50vw - 548px))}}
+@media(min-width:821px){body>header{padding-inline:max(32px,calc(50vw - 548px))}}
 .top{background:var(--seabg);padding-bottom:40px}
 .hero,.three,.sec{max-width:1160px;margin:0 auto;padding-inline:32px}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:72px;align-items:center;padding-block:48px 40px}
@@ -103,7 +141,7 @@ summary{cursor:pointer;color:var(--sea);padding:6px 0}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:0 48px}
 .three p{margin:0;border-top:1px solid #b4c6cb;padding-top:12px;line-height:1.6}
 .three span{display:block;font-weight:600}
-.three strong{display:block;font-size:34px;line-height:1.35;color:var(--sea);font-variant-numeric:tabular-nums;white-space:nowrap}
+.three strong{display:block;font-weight:600;font-size:34px;line-height:1.35;color:var(--sea);font-variant-numeric:tabular-nums;white-space:nowrap}
 .three small{font-size:.5em}
 .three em{font-style:normal;font-size:14px;color:var(--sub)}
 .sec{padding-block:64px 8px}
@@ -148,3 +186,27 @@ summary{cursor:pointer;color:var(--sea);padding:6px 0}
 .tt li{grid-template-columns:3.6em 1fr;font-size:16px}
 }
 @media(max-width:560px){.topics{grid-template-columns:1fr}.yr b{font-size:17px}}
+@media(max-width:820px){
+header{padding:10px 20px 4px}
+main{padding:24px 20px 56px}
+.nextbox{padding:0 20px 56px}
+.head .three{margin:20px 0}
+.three strong{font-size:30px;white-space:normal}
+svg.w{display:none!important}
+svg.n{display:block!important}
+}
+@media(max-width:600px){
+nav[aria-label="ページ"]{width:100%;flex-wrap:nowrap;justify-content:space-between;gap:0;white-space:nowrap}
+.wide{margin-inline:-20px}
+.wide img{aspect-ratio:3/2;object-position:38% 50%;border-radius:0}
+.wide figcaption{padding-inline:20px}
+.relay ol{grid-template-columns:1fr;max-width:280px;margin-inline:auto}
+.relay .long{grid-column:auto}
+.relay .way{padding:12px 0 12px 48px;text-align:left}
+.relay .way::before{left:24px;right:auto;top:4px;bottom:10px;border-top:0;border-left:2px solid var(--sea)}
+.relay .way::after{left:19px;right:auto;bottom:4px;border:6px solid transparent;border-top:9px solid var(--sea);border-bottom:0}
+.kpi li{grid-template-columns:1fr auto}
+.kpi strong{grid-column:2}
+.kpi .bar{grid-column:1/-1;grid-row:3;margin-top:6px}
+}
+@media(max-width:350px){nav[aria-label="ページ"]{font-size:12px}.three strong{font-size:26px}}
