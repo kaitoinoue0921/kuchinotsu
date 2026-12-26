@@ -1,7 +1,7 @@
 const $=i=>document.getElementById(i),pins={};let map,line;
 const phone=()=>matchMedia('(max-width:820px)').matches;
 if(window.L){
-  map=L.map('map',{scrollWheelZoom:!phone()});
+  map=L.map('map',{scrollWheelZoom:false});
   L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png',{maxZoom:18,attribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html">地理院タイル</a> | © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
   fit();
 }else $('map').textContent='地図を読み込めませんでした。下の一覧から読めます。';
@@ -34,6 +34,6 @@ function show(move){
     $('back').onclick=()=>location.hash='';$('next').onclick=()=>location.hash=nx.id;
     if(map){pins[s.id].getElement().classList.add('on');map.setView(s.p,16)}
   }else if(move)fit();
-  if(move){$('side').scrollTop=0;if(phone())scrollTo(0,0);const h=$('detail').querySelector('h1');if(s&&h)h.focus({preventScroll:true})}
+  if(move){$('side').scrollTop=0;$('app').scrollIntoView();const h=$('detail').querySelector('h1');if(s&&h)h.focus({preventScroll:true})}
 }
-addEventListener('hashchange',()=>show(true));show(false);
+addEventListener('hashchange',()=>show(true));show(false);if(S.some(s=>'#'+s.id===location.hash))$('app').scrollIntoView();

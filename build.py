@@ -73,7 +73,7 @@ def page(f,title,desc,body,head="",main=True):
 {head}<link rel="stylesheet" href="style.css"></head><body>
 <header><a class="logo" href="index.html">口之津 港のあと、港のこれから</a><nav aria-label="ページ">{nav}</nav></header>
 {b}
-<footer>運営 井上凱斗。町や市の公式サイトではありません。誤りのご指摘や昔の話は<a href="https://kaitoinoue0921.github.io/contact/">お問い合わせ</a>へ。</footer>
+<footer>最終更新 2026年12月26日。運営 井上凱斗。町や市の公式サイトではありません。誤りのご指摘や昔の話は<a href="https://kaitoinoue0921.github.io/contact/">お問い合わせ</a>へ。</footer>
 </body></html>''')
 
 # ---------- 写真 ----------
@@ -114,7 +114,6 @@ R=json.load(open("routes.json"))
 YOUNG=[("15〜29歳の割合","市全体","19.1%（1980年）から8.2%（2020年）に減った。市は、進学や就職による市外への流出が理由だとしている",(28,)),
 ("転入と転出","市全体","毎年、転出が転入を上回り、差は年300人前後",(28,)),
 ("高校","口之津町","口加高校の生徒は201人（2026年4月）",(57,)),
-("高校を出たあと","口之津町","2026年3月の卒業生は、大学と短大36人、専修・各種学校30人、就職とその他8人、浪人3人。市内に残った人数の資料は見つからなかった",(57,)),
 ("仕事","市全体","働く人の22.5%が農業などの第一次産業（2020年）。長崎県の平均は6.7%",(28,)),
 ("学ぶ場所","口之津町","図書館が1館、蔵書101,500冊。開館は10時から18時、金曜は12時から20時（2021年6月更新の案内）。学習席の数は案内に載っていない",(56,)),
 ("地元に残りたいか","市全体","地元の学生に尋ねる調査を、市は行っていない（2026年8月の会議での回答）",(27,))]
@@ -127,23 +126,51 @@ FACTS=[("人口","口之津町","4,247人、2,301世帯（2026年3月末）。19
 ("空き家","市全体","住宅の18.51%（2023年）",(40,)),
 ("住宅地の地価","口之津町","2地点で1平方メートル13,000円と8,000円（2026年）。1年で2.26%と1.96%の下落",(41,))]
 rows=lambda F:'<table class="now"><tbody>'+"".join(f'<tr><th>{a}<small>{b}</small></th><td>{t}{c(*n)}</td></tr>' for a,b,t,n in F)+'</tbody></table>'
-page("index.html","口之津 港のあと、港のこれから｜町の現状と地図","長崎県南島原市口之津町の現状を、若い人の転出、高校、仕事、医療、交通、空き家の数字と地図で示します。港の歴史、市の政策、将来の推計も出典付きで載せています。",'''
-<div class="app"><div id="map" role="region" aria-label="口之津の地図"></div>
+# 時刻表の形の年表。人口の行だけ大きくし、棒の長さを人数に比例させる
+BOARD=[("1567","ポルトガル船が3隻入港",0,3),("1878","三池炭の積出港に指定される",0,1),("1906","石炭の輸出が月10万トンで最高に",0,1),("1908","大牟田に三池港が開く",0,1),
+("1990","町の人口",7866,13),("2005","3つの小学校が1つになる",0,25),("2008","口之津を通る鉄道が廃止",0,13),("2015","町の人口",5367,13),("2020","新しい港のビルが開館",0,8),("2026","町の人口",4247,14)]
+board='<ol class="tt">'+"".join(f'<li><b>{a}</b><span>{b}{c(n)}</span></li>' for a,b,v,n in BOARD if not v)+'</ol>'
+GO=[("大学と短大",36),("専修・各種学校",30),("就職とその他",8),("浪人・予備校",3)]
+go='<ul class="go">'+"".join(f'<li><span>{a}</span><strong>{n}<small>人</small></strong><span class="ppl" aria-hidden="true">{"<b></b>"*n}</span></li>' for a,n in GO)+'<li class="none"><span>市内に残った人</span><strong>資料なし</strong></li></ul>'
+# 最初の画面に添える小さな図。2015年までは国勢調査、2026年は市の集計なので、間は薄くして点線にする
+PD=[(1990,7866),(1995,7095),(2000,6872),(2005,6286),(2010,5791),(2015,5367)]
+sx=lambda y:(y-1990)/36*100
+sy=lambda v:100-v/8800*100
+_l=" ".join(f"{sx(y):.2f},{sy(v):.2f}" for y,v in PD)
+sea=f'''<figure class="sea"><h2>町の人口</h2><div role="img" aria-label="1990年7,866人、2015年5,367人、2026年4,247人"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,100 {_l} {sx(2015):.2f},100" fill="#1f5f73"/><polygon points="{sx(2015):.2f},100 {sx(2015):.2f},{sy(5367):.2f} 100,{sy(4247):.2f} 100,100" fill="#1f5f73" opacity=".45"/><path d="M{sx(2015):.2f} {sy(5367):.2f}L100 {sy(4247):.2f}" stroke="#1f5f73" stroke-width="2" stroke-dasharray="4 4" vector-effect="non-scaling-stroke" fill="none"/></svg></div>
+<p class="yr"><span>1990年<b>7,866人</b></span><span>2015年<b>5,367人</b></span><span>2026年<b>4,247人</b></span></p>
+<figcaption>2015年までは国勢調査、{c(13)}2026年は3月末の市の集計です。{c(14)}</figcaption></figure>'''
+# 他のページの中身を、具体的な事実で見せる（リンク先、見出し、事実、写真か数字、リンクの文字）
+TOPIC=[
+("history.html","石炭の輸出で、月10万トンを記録した港でした",f"1906年の記録です。{c(1)}2年後に大牟田で三池港が開きました。{c(1)}",fig('port-1912.jpg'),"港の歴史を読む"),
+("policy.html","2005年に、3つの小学校が1つになりました",f"翌年の合併で南島原市になりました。{c(25)}市の人口の目標と、その結果も載せています。",fig('school.jpg'),"市の政策と結果を読む"),
+("future.html","天草への橋は、事業化に至っていません",f"いまはフェリーが鬼池港との間を約30分で結んでいます。{c(16,8)}",fig('ferry.jpg'),"10年後の推計と計画を読む"),
+("life.html","市の住宅の18.51%が空き家です",f"2023年、南島原市全体の割合です。{c(40)}土地の値段や、家を壊す費用も載せています。",'<div class="homes" role="img" aria-label="住宅100軒のうち、およそ19軒が空き家">'+"".join(f'<i{" class=e" if k<19 else ""}></i>' for k in range(100))+'</div><p class="hcap">住宅を100軒とすると、色のない約19軒が空き家</p>',"暮らしと家の資料を読む"),
+]
+topics="".join(f'<li><div>{v}</div><h3>{h}</h3><p>{t}</p><a href="{u}">{l}</a></li>' for u,h,t,v,l in TOPIC)
+page("index.html","口之津 港のあと、港のこれから｜長崎の港町の現状を知るサイト","長崎県南島原市口之津町の現状を、若い人の転出、高校、仕事、医療、交通、空き家の数字と地図で示します。港の歴史、市の政策、将来の推計も出典付きで載せています。",'''
+<div class="top"><section class="hero">
+<div class="intro"><h1>口之津</h1><p class="what">長崎の小さな港町の現状を、<br>数字と資料で知るサイト</p>
+<p>口之津は島原半島の南の端にある町です。若い人の進路、医療、交通、学校、家がいまどうなっているかを、市や国の資料から出典付きでまとめています。</p>
+<p class="go2"><a class="btn" href="#now">いまの数字を見る</a><a href="#app">地図で場所を見る</a></p></div>
+%s</section>
+<section class="three" aria-label="主な数字"><p><span>15〜29歳の割合</span><strong>19.1<small>%%</small> → 8.2<small>%%</small></strong><em>南島原市、1980年と2020年%s</em></p>
+<p><span>高校を出て進学した人</span><strong>77<small>人のうち</small> 66<small>人</small></strong><em>口加高校、2026年3月%s</em></p>
+<p><span>医師の平均年齢</span><strong>65.5<small>歳</small></strong><em>南島原市、2025年%s</em></p></section></div>
+<section class="sec"><h2>このサイトでわかること</h2><ul class="topics">%s</ul></section>
+<section class="sec" id="now"><h2>いまの口之津</h2><p>町だけの数字がないものは、市全体の数字を載せています。</p>
+<div class="two"><div><h3>若い人をめぐる数字</h3>%s</div><div><h3>町の暮らし</h3>%s</div></div></section>
+<section class="sec"><h2>高校を出た77人の行き先</h2><p>口之津町にある口加高校の、2026年3月の卒業生です。印1つが1人です。%s</p>%s</section>
+<section class="sec"><h2>町のできごと</h2>%s</section>
+<div class="app" id="app"><div id="map" role="region" aria-label="口之津の地図"></div>
 <div class="side" id="side"><div id="home">
-<h1>いまの口之津</h1>
-<p>長崎県南島原市口之津町は、島原半島の南の端にある港町です。町だけの数字がないものは、市全体の数字を載せています。</p>
-<h2>若い人をめぐる数字</h2>
-%s
-<h2>町の暮らし</h2>
-%s
-<p>こうなるまでの経緯は<a href="history.html">港の歴史</a>と<a href="policy.html">市の政策</a>、この先の推計と計画は<a href="future.html">10年後</a>と<a href="life.html">暮らしと家</a>にあります。</p>
 <h2>場所と歴史の跡</h2>
 <div class="modes" role="group" aria-label="歩くコース"><button data-r="port" aria-pressed="false">港をめぐる %s</button><button data-r="cape" aria-pressed="false">岬まで行く %s</button></div>
 <p class="note" id="rnote" aria-live="polite">コースを選ぶと、道順が地図に出ます。</p>
 <ol class="list" id="list"></ol>
 </div><div id="detail" class="detail" hidden></div></div></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script>const S=%s,R=%s;</script><script src="map.js"></script>'''%(rows(YOUNG),rows(FACTS),R["port_label"],R["cape_label"],json.dumps([{**s,"src":[[i,SRC[i-1][0],SRC[i-1][1]] for i in s["s"]]} for s in S],ensure_ascii=False),json.dumps(R,ensure_ascii=False)),
+<script>const S=%s,R=%s;</script><script src="map.js"></script>'''%(sea,c(28),c(57),c(30),topics,rows(YOUNG),rows(FACTS),c(57),go,board,R["port_label"],R["cape_label"],json.dumps([{**s,"src":[[i,SRC[i-1][0],SRC[i-1][1]] for i in s["s"]]} for s in S],ensure_ascii=False),json.dumps(R,ensure_ascii=False)),
 '<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">\n',main=False)
 
 # ---------- 歴史 ----------
